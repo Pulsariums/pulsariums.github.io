@@ -1,145 +1,50 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <!-- Browser hint: This site handles its own dark mode, do not invert colors -->
-    <meta name="color-scheme" content="dark only">
-    <title>Pulsar Tool Hub</title>
-    <!-- We keep Tailwind CDN for simplicity as requested, though a build step could compile it too -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              display: ['Space Grotesk', 'sans-serif'],
-            },
-            colors: {
-              pulsar: {
-                50: '#fafafa',
-                100: '#f4f4f5',
-                200: '#e4e4e7',
-                300: '#d4d4d8',
-                400: '#a1a1aa',
-                500: '#ffffff',
-                600: '#52525b',
-                700: '#3f3f46',
-                800: '#27272a',
-                900: '#18181b',
-                950: '#09090b', // Slightly richer black
-              },
-              void: '#000000',
-            },
-            animation: {
-              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'spin-slow': 'spin 12s linear infinite',
-              'float': 'float 6s ease-in-out infinite',
-            },
-            keyframes: {
-              float: {
-                '0%, 100%': { transform: 'translateY(0)' },
-                '50%': { transform: 'translateY(-10px)' },
-              },
-              scan: {
-                '0%': { transform: 'rotate(0deg) scaleY(1)' },
-                '50%': { transform: 'rotate(180deg) scaleY(1.5)' },
-                '100%': { transform: 'rotate(360deg) scaleY(1)' },
-              }
-            }
-          },
-        },
-      }
-    </script>
-    <style>
-      :root {
-        color-scheme: dark;
-      }
-      body {
-        background-color: #000000;
-        color: #ffffff;
-        overflow-x: hidden;
-        /* Prevent pull-to-refresh on mobile which causes visual glitches */
-        overscroll-behavior-y: none;
-      }
-      
-      /* Noise Texture - Optimized opacity */
-      .bg-noise {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0.02; /* Reduced opacity for better performance */
-        pointer-events: none;
-        z-index: 50;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        /* GPU Acceleration hint */
-        transform: translateZ(0);
-      }
-
-      /* CRT Scanline - Optimized */
-      .scanline {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
-        background-size: 100% 4px;
-        pointer-events: none;
-        z-index: 51;
-        opacity: 0.4; /* Reduced opacity */
-      }
-
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #000000; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #333; 
-        border-radius: 10px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #ffffff; 
-      }
-      
-      ::selection {
-        background-color: #ffffff;
-        color: #000000;
-      }
-    </style>
-
-<link rel="stylesheet" href="/index.css">
-<script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
-    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
-    "vite": "https://aistudiocdn.com/vite@^7.2.4",
-    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1"
-  }
-}
-</script>
-  <script type="module" crossorigin src="/assets/index-nI23sahb.js"></script>
+<!doctype html>
+<html lang="en" class="v-fieldnotes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face Search Notes: Using FaceSeek to Find a Person by Photo</title>
+<meta name="description" content="One person's working notes on FaceSeek, a face search tool: what a photo search returns, where it fails, and how I check a match.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Pulsariums">
+<link rel="canonical" href="https://pulsariums.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceSeek">
+<meta property="og:title" content="Face Search Notes: Using FaceSeek to Find a Person by Photo">
+<meta property="og:description" content="One person's working notes on FaceSeek, a face search tool: what a photo search returns, where it fails, and how I check a match.">
+<meta property="og:url" content="https://pulsariums.github.io/">
+<meta property="og:image" content="/assets/og-index.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://pulsariums.github.io/#site", "name": "FaceSeek notes", "url": "https://pulsariums.github.io/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an account to try it?", "acceptedAnswer": {"@type": "Answer", "text": "No, the first check is free and does not need an account. You only need FaceSeek tokens if you want a deeper report."}}, {"@type": "Question", "name": "Can I trust a match on its own?", "acceptedAnswer": {"@type": "Answer", "text": "No. Treat it as a lead and confirm it with a second public source before you act on it."}}]}, {"@type": "SoftwareApplication", "name": "FaceSeek", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://faceseek.online", "description": "One person's working notes on FaceSeek, a face search tool: what a photo search returns, where it fails, and how I check a match.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "SoftwareApplication", "name": "FaceSeek face-search", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://www.faceseek.online/face-search", "description": "free reverse face search", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
 </head>
-  <body>
-    <div id="root"></div>
-    <!-- Visual Overlays -->
-    <div class="bg-noise"></div>
-    <div class="scanline"></div>
-    
-    <!-- Entry Point for Vite Build -->
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceSeek notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/" aria-current="page">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>What I learned searching for people with just a photo</h1>
+<p class="lead">Sometimes all you have is a picture and no name, no profile, nothing to type into a search box. These are my notes on using FaceSeek for that, including where it helped and where it got things wrong.</p>
+<p><a class="cta" href="https://faceseek.online/?utm_source=github&utm_medium=pages&utm_campaign=Pulsariums">Run a free photo check</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>First check is free, no account needed</li><li>Every match treated as a lead, not an answer</li><li>Works from a single photo with no profile</li></ul>
+</div></div>
+<section class="toolemb" id="tool-face-search"><div class="wrap"><div class="toocard"><style>.fsk-card{--fsk-accent:#0b5fff;--fsk-radius:12px}</style><span class="eyebrow">Free tool</span><h2>Upload a photo and see what comes back</h2><div class="embedbox"><script src="https://www.faceseek.online/widget.js" data-ref="Pulsariums"></script></div><p class="powered">Powered by <a href="https://www.faceseek.online/face-search" target="_blank" rel="noopener">FaceSeek</a> — free reverse face search</p></div></div></section>
+<main id="main"><section class="block"><div class="wrap"><h2 id="s0">Why I started writing this down</h2><p>I kept running into the same situation: a photo of someone and no way to tell who they were. Ordinary text search is useless when you have no words to search with.</p><p>I tried FaceSeek because it starts from the face itself. These notes are what I would tell a friend before they tried it.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">How a typical search goes</h2><p>I upload one clear photo of the face and look at the candidate matches that come back. The first check costs nothing and does not ask me to sign up, which made it easy to test.</p><p>Deeper reports are paid in FaceSeek tokens. I only spend them once the free check gives me something worth following.</p><ul><li>Pick the clearest, most front-facing photo available</li><li>Run the free check first</li><li>Read the candidates before paying for anything</li><li>Spend tokens only on a candidate that looks plausible</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s2">A match is a lead, nothing more</h2><p>The rule I follow is simple: a face match is a lead that has to be confirmed by a second public source. One resemblance proves nothing on its own.</p><p>In practice I look for something independent, such as a workplace page, a news mention, or a public profile that agrees on name and place. If I cannot find a second source, I treat the result as unconfirmed and leave it there.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Where it falls down</h2><p>The weak spots are predictable once you have seen a few bad results. I now check the photo against this list before I trust anything that comes back.</p><ul><li>Old photos, where the person has aged since</li><li>Heavy filters that change the shape of the face</li><li>Mirrored selfies, which flip the features</li><li>Twins, which can produce a confident wrong answer</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s4">The other lookups</h2><p>FaceSeek also does people search by name, phone number, email address, and street address. I use these mostly to cross-check a lead from the photo search, since that gives me the second source I need.</p><p>It is also useful when the person has no social profile at all, because the photo search does not depend on one.</p></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Do I need an account to try it?</summary><p>No, the first check is free and does not need an account. You only need FaceSeek tokens if you want a deeper report.</p></details><details><summary>Can I trust a match on its own?</summary><p>No. Treat it as a lead and confirm it with a second public source before you act on it.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by Pulsariums. Tool: <a href="https://faceseek.online">faceseek.online</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>
